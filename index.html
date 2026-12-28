@@ -203,5 +203,42 @@ try{let saved=localStorage.getItem("byResaSettings");if(saved){settings=JSON.par
 settings.email="resa.rietbergen@gmail.com";settings.insta="https://www.instagram.com/by_resa_2011/";settings.facebook="https://www.facebook.com/resarietbergen";
 applySettings();applyLanguage();renderProducts();renderContentBlocks();renderCart();
 if(location.search.includes("admin"))document.getElementById("editBtn").style.display="block";
+const SB_URL = "https://supabase.co";
+const SB_KEY = "sb_publishable_scHuIx6Eh40bRwQwMOVVUw_w1zCHsk2";
+
+fetch(SB_URL + "/rest/v1/website_data?id=eq.1&select=content", {
+  headers: { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY }
+}).then(r => r.json()).then(rows => {
+  if (rows && rows[0] && rows[0].content && Object.keys(rows[0].content).length) {
+    settings = { ...settings, ...rows[0].content };
+    if (Array.isArray(settings.products)) products.splice(0, products.length, ...settings.products);
+    applySettings(); applyLanguage(); renderProducts(); renderContentBlocks();
+  }
+});
+
+document.getElementById("saveSettings").textContent = "Opslaan & direct live zetten";
+document.getElementById("saveSettings").onclick = async () => {
+  collectSettings();
+  const pass = prompt("Voer je geheime bewerk-wachtwoord in om live op te slaan:");
+  if (!pass) return;
+  const res = await fetch(SB_URL + "/rest/v1/website_data?id=eq.1", {
+    method: "PATCH",
+    headers: {
+      apikey: SB_KEY,
+      Authorization: "Bearer " + SB_KEY,
+      "Content-Type": "application/json",
+      "x-admin-pass": pass,
+      Prefer: "return=representation"
+    },
+    body: JSON.stringify({ content: settings })
+  });
+  const data = await res.json();
+  if (res.ok && data.length) {
+    applySettings();
+    alert("Gelukt! Je aanpassingen staan nu live voor iedereen.");
+  } else {
+    alert("Opslaan mislukt. Controleer of je het juiste wachtwoord hebt ingevuld!");
+  }
+};
 </script>
 </body></html>
