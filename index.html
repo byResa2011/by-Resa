@@ -203,7 +203,7 @@ try{let saved=localStorage.getItem("byResaSettings");if(saved){settings=JSON.par
 settings.email="resa.rietbergen@gmail.com";settings.insta="https://www.instagram.com/by_resa_2011/";settings.facebook="https://www.facebook.com/resarietbergen";
 applySettings();applyLanguage();renderProducts();renderContentBlocks();renderCart();
 if(location.search.includes("admin"))document.getElementById("editBtn").style.display="block";
-const SB_URL = "https://supabase.co";
+const SB_URL = "https://kevqpkdyeebpqkojoabl" + ".supabase.co";
 const SB_KEY = "sb_publishable_scHuIx6Eh40bRwQwMOVVUw_w1zCHsk2";
 
 fetch(SB_URL + "/rest/v1/website_data?id=eq.1&select=content", {
